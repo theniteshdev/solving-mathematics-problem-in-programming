@@ -29,7 +29,7 @@ const temp2 = [... new Set([...temp])]
 // **********************************//
 // Now from here i will try to solve the equation
 // analyzing the equation and create proper tree structure of terms
-const infoTree = [];
+const infoTree = {};
 
 function infoTreeGenerator(infoObj={
     termType: "constant" | null
@@ -53,6 +53,10 @@ function sumOfLikeTerms(terms){
     return `${sum}${variableName}`;
 };
 
+function differenceOfLikeTerms(term1, term2){
+   return term1 > term2 ? term1 - term2 : term2 - term1;
+}
+
 const formattedLHSExpression = regenerateEquation[0].split("").map((val)=>{
     if(val === ("+" || "-" )){
         return ` ${val}`
@@ -60,5 +64,18 @@ const formattedLHSExpression = regenerateEquation[0].split("").map((val)=>{
     return val;
 }).join("");
 
+formattedLHSExpression.split(" ").forEach((term, termIndex)=>{
+    console.log(term);
+    temp2.forEach((vari)=>{
+        if(term.includes(vari)){
+            if(termIndex == 0) infoTree.vari = {
+                terms : []
+            };
+        }
+    })
+})
+
+console.log(infoTree)
+
 // console.log(formattedLHSExpression);
-console.log(sumOfLikeTerms(["45k", "895k"]));
+// console.log(sumOfLikeTerms(["45k", "895k"]));
